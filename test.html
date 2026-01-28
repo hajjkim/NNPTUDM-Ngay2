@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUD Posts & Comments</title>
+
+  <style>
+    table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    .deleted td { text-decoration: line-through; opacity: 0.6; }
+    .box { border: 1px solid #ddd; padding: 12px; margin: 12px 0; }
+    input { margin: 4px; }
+    button { margin-right: 6px; }
+  </style>
+</head>
+<body>
+
+  <h2>POSTS</h2>
+
+  <div class="box">
+    <div>
+      <input type="text" id="post_id" placeholder="ID (để trống khi tạo mới)" />
+      <input type="text" id="post_title" placeholder="Title" />
+      <input type="text" id="post_views" placeholder="Views" />
+      <button onclick="SavePost()">Save Post</button>
+      <button onclick="ClearPostForm()">Clear</button>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>TITLE</th>
+        <th>VIEWS</th>
+        <th>isDeleted</th>
+        <th>ACTIONS</th>
+      </tr>
+    </thead>
+    <tbody id="body_posts"></tbody>
+  </table>
+
+  <hr />
+
+  <h2>COMMENTS</h2>
+
+  <div class="box">
+    <div>
+      <input type="text" id="cmt_id" placeholder="ID (để trống khi tạo mới)" />
+      <input type="text" id="cmt_text" placeholder="Text" />
+      <input type="text" id="cmt_postId" placeholder="postId" />
+      <button onclick="SaveComment()">Save Comment</button>
+      <button onclick="ClearCommentForm()">Clear</button>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>TEXT</th>
+        <th>POST ID</th>
+        <th>isDeleted</th>
+        <th>ACTIONS</th>
+      </tr>
+    </thead>
+    <tbody id="body_comments"></tbody>
+  </table>
+
+  <script src="./main.js"></script>
+</body>
+</html>
